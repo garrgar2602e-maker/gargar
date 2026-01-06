@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Check</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: #00ff00;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+
+  .box {
+    max-width: 90%;
+  }
+
+  .error {
+    color: red;
+    font-size: 24px;
+    animation: blink 0.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+  <div class="box">
+    <h2 id="text">Initializing system...</h2>
+    <p id="sub">Please wait</p>
+  </div>
+
+<script>
+  setTimeout(() => {
+    document.getElementById("text").innerHTML = "Scanning device...";
+  }, 2000);
+
+  setTimeout(() => {
+    document.getElementById("text").innerHTML = "⚠️ WARNING ⚠️";
+    document.getElementById("sub").innerHTML = "Gay detected!";
+    document.getElementById("sub").classList.add("error");
+  }, 4000);
+
+  setTimeout(() => {
+    document.body.style.background = "white";
+    document.body.style.color = "black";
+    document.body.innerHTML = `
+      <div style="text-align:center">
+        <h1> MUKA NU KAYA LASO </h1>
+        <p>yang baca ana sundala</p>
+        <p><strong>gar</strong></p>
+      </div>
+    `;
+  }, 6500);
+</script>
+
+</body>
+</html>
